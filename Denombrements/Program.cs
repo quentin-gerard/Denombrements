@@ -1,69 +1,119 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Denombrements
 {
     class Program
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        static int NbTotal()
+        {
+            // le nombre d'éléments à gérer
+            Console.Write("nombre total d'éléments à gérer = ");
+            // saisir le nombre
+            int total = int.Parse(Console.ReadLine());
+            return total;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        static int SsEnsemble()
+        {
+            // le sous ensemble
+            Console.Write("nombre d'éléments dans le sous ensemble = ");
+            // saisir le nombre
+            int nombre = int.Parse(Console.ReadLine());
+            return nombre;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="total"></param>
+        /// <param name="nombre"></param>
+        /// <returns></returns>
+        static long CalculRUn(int total, int nombre)
+        {
+            // calcul de r1
+            long resultat = 1;
+            for (int k = (total - nombre + 1); k <= total; k++)
+                resultat *= k;
+            return resultat;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="totalOuNombre"></param>
+        /// <returns></returns>
+        static long CalculRDeux(int totalOuNombre)
+        {
+            // calcul de r2
+            long resultat = 1;
+            for (int k = 1; k <= totalOuNombre; k++)
+                resultat *= k;
+            return resultat;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="args"></param>
         static void Main(string[] args)
         {
-            int c = 1;
-            while (c != 0)
+            int choix = 1;
+            while (choix != 0)
             {
                 Console.WriteLine("Permutation ...................... 1");
                 Console.WriteLine("Arrangement ...................... 2");
                 Console.WriteLine("Combinaison ...................... 3");
                 Console.WriteLine("Quitter .......................... 0");
                 Console.Write("Choix :                            ");
-                c = int.Parse(Console.ReadLine());
-
-                if (c == 0) { Environment.Exit(0); }
-
-                if (c == 1)
-                {
-                    Console.Write("nombre total d'éléments à gérer = "); // le nombre d'éléments à gérer
-                    int n = int.Parse(Console.ReadLine()); // saisir le nombre
-                                                           // calcul de r
-                    long r = 1;
-                    for (int k = 1; k <= n; k++)
-                        r *= k;
-                    Console.WriteLine(n + "! = " + r);
+                choix = int.Parse(Console.ReadLine());
+                if (choix == 0) 
+                { 
+                    Environment.Exit(0); 
                 }
                 else
                 {
-                    if (c == 2)
+                    if (choix == 1)
                     {
-                        Console.Write("nombre total d'éléments à gérer = "); // le nombre d'éléments à gérer
-                        int t = int.Parse(Console.ReadLine()); // saisir le nombre
-                        Console.Write("nombre d'éléments dans le sous ensemble = "); // le sous ensemble
-                        int n = int.Parse(Console.ReadLine()); // saisir le nombre
-                        // calcul de r
-                        long r = 1;
-                        for (int k = (t - n + 1); k <= t; k++)
-                            r *= k;
-                        //Console.WriteLine("résultat = " + (r1 / r2));
-                        Console.WriteLine("A(" + t + "/" + n + ") = " + r);
+                        // fonction nombre d'éléments à gérer
+                        int total = NbTotal();
+                        // fonction calcul de r2
+                        long resultat = CalculRDeux(total);
+                        Console.WriteLine(total + "! = " + resultat);
                     }
                     else
                     {
-                        Console.Write("nombre total d'éléments à gérer = "); // le nombre d'éléments à gérer
-                        int t = int.Parse(Console.ReadLine()); // saisir le nombre
-                        Console.Write("nombre d'éléments dans le sous ensemble = "); // le sous ensemble
-                        int n = int.Parse(Console.ReadLine()); // saisir le nombre
-                        // calcul de r1
-                        long r1 = 1;
-                        for (int k = (t - n + 1); k <= t; k++)
-                            r1 *= k;
-                        // calcul de r2
-                        long r2 = 1;
-                        for (int k = 1; k <= n; k++)
-                            r2 *= k;
-                        // calcul de r3
-                        //Console.WriteLine("résultat = " + (r1 / r2));
-                        Console.WriteLine("C(" + t + "/" + n + ") = " + (r1 / r2));
+                        if (choix == 2)
+                        {
+                            // fonction nombre d'éléments à gérer
+                            int total = NbTotal();
+                            // fonction sous ensemble
+                            int nombre = SsEnsemble();
+                            // fonction calcul de r1
+                            long resultat = CalculRUn(total, nombre);
+                            //Console.WriteLine("résultat = " + (r1 / r2));
+                            Console.WriteLine("A(" + total + "/" + nombre + ") = " + resultat);
+                        }
+                        else
+                        {
+                            // fonction nombre d'éléments à gérer
+                            int total = NbTotal();
+                            // fonction sous ensemble
+                            int nombre = SsEnsemble();
+                            // fonction calcul de r1
+                            long resultat1 = CalculRUn(total, nombre);
+                            // fonction calcul de r2
+                            long resultat2 = CalculRDeux(nombre);
+                            //Console.WriteLine("résultat = " + (r1 / r2));
+                            Console.WriteLine("C(" + total + "/" + nombre + ") = " + (resultat1 / resultat2));
+                        }
                     }
                 }
             }
