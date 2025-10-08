@@ -18,7 +18,7 @@ namespace Denombrements
         }
 
         /// <summary>
-        /// 
+        /// g
         /// </summary>
         /// <returns></returns>
         static int SsEnsemble()
